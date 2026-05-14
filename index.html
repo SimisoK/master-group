@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Master Group – Woodwork & Interior Design</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --wood: #8b5e3c;
+        --wood-light: #c49a6c;
+        --wood-dark: #4a2e14;
+        --cream: #f5f0e8;
+        --warm-white: #faf7f2;
+        --charcoal: #2c2c2a;
+        --muted: #7a7169;
+        --gold: #b8942a;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--warm-white);
+        color: var(--charcoal);
+        line-height: 1.7;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(250, 247, 242, 0.96);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(139, 94, 60, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5%;
+        height: 64px;
+      }
+      .nav-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        color: var(--wood-dark);
+      }
+      .nav-logo span {
+        color: var(--gold);
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+      }
+      nav a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+      nav a:hover {
+        color: var(--wood);
+      }
+      .nav-cta {
+        background: var(--wood) !important;
+        color: #fff !important;
+        padding: 0.5rem 1.25rem;
+        border-radius: 2px;
+      }
+
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding-top: 64px;
+      }
+      .hero-left {
+        background: var(--wood-dark);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 6rem 5% 6rem 8%;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-left::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 40px
+        );
+        pointer-events: none;
+      }
+      .hero-tag {
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--wood-light);
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .hero-tag::before {
+        content: "";
+        display: block;
+        width: 32px;
+        height: 1px;
+        background: var(--wood-light);
+      }
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.5rem, 4vw, 3.5rem);
+        color: #fff;
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+      }
+      .hero-title em {
+        font-style: normal;
+        color: var(--wood-light);
+      }
+      .hero-desc {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 1rem;
+        font-weight: 300;
+        max-width: 380px;
+        margin-bottom: 2.5rem;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--gold);
+        color: #fff;
+        padding: 0.875rem 2rem;
+        border: none;
+        border-radius: 2px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.2s;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        background: #9a7a20;
+      }
+      .btn-outline {
+        background: transparent;
+        color: rgba(255, 255, 255, 0.8);
+        padding: 0.875rem 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 2px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.2s;
+        display: inline-block;
+      }
+      .btn-outline:hover {
+        border-color: rgba(255, 255, 255, 0.7);
+        color: #fff;
+      }
+
+      .hero-right {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+      }
+      .hero-img-top {
+        overflow: hidden;
+        position: relative;
+        min-height: 250px;
+      }
+      .hero-img-bottom {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px;
+        background: #2a1a0a;
+      }
+      .hero-img-half {
+        overflow: hidden;
+        position: relative;
+      }
+
+      .img-cover {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s ease;
+      }
+      .gallery-item:hover .img-cover,
+      .hero-img-top:hover .img-cover {
+        transform: scale(1.04);
+      }
+
+      .img-fallback {
+        width: 100%;
+        height: 100%;
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.3);
+        background: #7a5c3c;
+      }
+
+      .stats {
+        background: var(--cream);
+        border-top: 1px solid rgba(139, 94, 60, 0.12);
+        border-bottom: 1px solid rgba(139, 94, 60, 0.12);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .stat {
+        padding: 2.5rem 2rem;
+        text-align: center;
+        border-right: 1px solid rgba(139, 94, 60, 0.12);
+      }
+      .stat:last-child {
+        border-right: none;
+      }
+      .stat-num {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        color: var(--wood);
+        line-height: 1;
+        margin-bottom: 0.5rem;
+      }
+      .stat-label {
+        font-size: 0.8rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      section {
+        padding: 6rem 8%;
+      }
+      .section-tag {
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .section-tag::before {
+        content: "";
+        display: block;
+        width: 24px;
+        height: 1px;
+        background: var(--gold);
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 3vw, 2.75rem);
+        color: var(--wood-dark);
+        line-height: 1.2;
+        margin-bottom: 1rem;
+      }
+      .section-desc {
+        color: var(--muted);
+        font-size: 1rem;
+        font-weight: 300;
+        max-width: 520px;
+        margin-bottom: 3rem;
+      }
+
+      .services {
+        background: var(--warm-white);
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5px;
+        background: rgba(139, 94, 60, 0.15);
+        border: 1.5px solid rgba(139, 94, 60, 0.15);
+      }
+      .service-card {
+        background: var(--warm-white);
+        padding: 2.5rem 2rem;
+        transition: background 0.25s;
+      }
+      .service-card:hover {
+        background: var(--cream);
+      }
+      .service-icon {
+        width: 48px;
+        height: 48px;
+        border: 1px solid rgba(139, 94, 60, 0.3);
+        border-radius: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        color: var(--wood);
+        font-size: 1.3rem;
+      }
+      .service-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.15rem;
+        color: var(--wood-dark);
+        margin-bottom: 0.75rem;
+      }
+      .service-desc {
+        font-size: 0.875rem;
+        color: var(--muted);
+        line-height: 1.8;
+        font-weight: 300;
+      }
+
+      .gallery {
+        background: var(--cream);
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: 280px 280px;
+        gap: 5px;
+      }
+      .gallery-item {
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+        background: #7a5230;
+      }
+      .gallery-item:first-child {
+        grid-row: span 2;
+      }
+      .gallery-label {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(20, 10, 3, 0.82));
+        color: rgba(255, 255, 255, 0.92);
+        padding: 2rem 1.25rem 1rem;
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .gallery-item:hover .gallery-label {
+        opacity: 1;
+      }
+      .gallery-caption {
+        font-size: 0.7rem;
+        color: rgba(255, 255, 255, 0.55);
+        margin-top: 0.2rem;
+        letter-spacing: 0.04em;
+        text-transform: none;
+      }
+
+      .about {
+        background: var(--wood-dark);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        padding: 6rem 8%;
+      }
+      .about-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .about-left .section-tag {
+        color: var(--wood-light);
+      }
+      .about-left .section-tag::before {
+        background: var(--wood-light);
+      }
+      .about-left .section-title {
+        color: #fff;
+      }
+      .about-left .section-desc {
+        color: rgba(255, 255, 255, 0.6);
+        max-width: 100%;
+      }
+      .about-values {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .about-value {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .about-value:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .value-num {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        color: var(--wood-light);
+        line-height: 1;
+        min-width: 32px;
+      }
+      .value-text strong {
+        display: block;
+        color: #fff;
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 0.25rem;
+      }
+      .value-text p {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.85rem;
+        font-weight: 300;
+      }
+      .about-right {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 2px;
+        padding: 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .about-quote {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.5;
+        margin-bottom: 2rem;
+        font-style: italic;
+      }
+      .about-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 2px;
+        margin-bottom: 2rem;
+      }
+      .about-sig {
+        color: var(--wood-light);
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .contact {
+        background: var(--warm-white);
+      }
+      .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: start;
+      }
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .contact-detail {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+      .contact-icon {
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(139, 94, 60, 0.25);
+        border-radius: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--wood);
+        flex-shrink: 0;
+      }
+      .contact-detail strong {
+        display: block;
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.2rem;
+      }
+      .contact-detail p {
+        color: var(--charcoal);
+        font-size: 0.95rem;
+      }
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+      .form-group label {
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        background: var(--cream);
+        border: 1px solid rgba(139, 94, 60, 0.2);
+        border-radius: 2px;
+        padding: 0.75rem 1rem;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.9rem;
+        color: var(--charcoal);
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: var(--wood);
+      }
+      .form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+      .form-submit {
+        background: var(--wood-dark);
+        color: #fff;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 2px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        align-self: flex-start;
+        transition: background 0.2s;
+        margin-top: 0.5rem;
+      }
+      .form-submit:hover {
+        background: var(--wood);
+      }
+
+      footer {
+        background: var(--charcoal);
+        padding: 2.5rem 8%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .footer-logo {
+        font-family: "Playfair Display", serif;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 1rem;
+      }
+      .footer-logo span {
+        color: var(--gold);
+      }
+      footer p {
+        color: rgba(255, 255, 255, 0.35);
+        font-size: 0.8rem;
+      }
+
+      /* MOBILE MENU TOGGLE */
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        z-index: 101;
+      }
+      .menu-toggle span {
+        display: block;
+        width: 28px;
+        height: 2px;
+        background: var(--wood-dark);
+        transition: 0.3s;
+      }
+
+      /* RESPONSIVE STYLES */
+      @media (max-width: 1024px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .hero-left {
+          padding: 4rem 5% 4rem 5%;
+        }
+        .hero-right {
+          min-height: 400px;
+        }
+        .about {
+          gap: 3rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav ul {
+          position: fixed;
+          top: 64px;
+          left: 0;
+          right: 0;
+          background: var(--warm-white);
+          flex-direction: column;
+          gap: 0;
+          height: 0;
+          overflow: hidden;
+          transition: height 0.3s ease;
+          border-bottom: 1px solid rgba(139, 94, 60, 0.15);
+        }
+        nav ul.active {
+          height: 260px;
+        }
+        nav ul li {
+          width: 100%;
+          text-align: center;
+        }
+        nav a {
+          display: block;
+          padding: 1.25rem;
+          border-bottom: 1px solid rgba(139, 94, 60, 0.05);
+        }
+        .nav-cta {
+          border-radius: 0;
+        }
+        .menu-toggle {
+          display: flex;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stat:nth-child(2) {
+          border-right: none;
+        }
+        .stat:nth-child(1), .stat:nth-child(2) {
+          border-bottom: 1px solid rgba(139, 94, 60, 0.12);
+        }
+
+        .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+          grid-template-rows: auto;
+        }
+        .gallery-item:first-child {
+          grid-row: auto;
+          grid-column: span 2;
+        }
+        .gallery-item {
+          height: 250px;
+        }
+
+        .about {
+          grid-template-columns: 1fr;
+          padding: 4rem 5%;
+        }
+        .about-right {
+          padding: 2rem;
+        }
+
+        .contact-layout {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        
+        section {
+          padding: 4rem 5%;
+        }
+        
+        footer {
+          flex-direction: column;
+          text-align: center;
+          padding: 3rem 5%;
+        }
+      }
+
+      @media (max-width: 580px) {
+        .services-grid, .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+        .gallery-item:first-child {
+          grid-column: auto;
+        }
+        .hero-img-bottom {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .stats {
+          grid-template-columns: 1fr;
+        }
+        .stat {
+          border-right: none;
+          border-bottom: 1px solid rgba(139, 94, 60, 0.12);
+        }
+        .stat:last-child {
+          border-bottom: none;
+        }
+        .hero-btns {
+          flex-direction: column;
+        }
+        .btn-primary, .btn-outline {
+          width: 100%;
+          text-align: center;
+        }
+      }
+
+      .mockup-badge {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        background: #2c2c2a;
+        color: #fff;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.75rem;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        letter-spacing: 0.05em;
+        z-index: 200;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .photo-credit {
+        font-size: 0.68rem;
+        color: rgba(255, 255, 255, 0.35);
+        position: absolute;
+        bottom: 6px;
+        right: 8px;
+        letter-spacing: 0.03em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mockup-badge">📐 Design Mock-up</div>
+
+    <nav>
+      <div class="nav-logo">Master<span>Group</span></div>
+      <button class="menu-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul id="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-left">
+        <div class="hero-tag">Fairview, Manzini · Eswatini</div>
+        <h1 class="hero-title">
+          Crafted With<br /><em>Precision.</em><br />Built to Last.
+        </h1>
+        <p class="hero-desc">
+          Custom woodwork and interior design solutions for homes, offices, and
+          commercial spaces across Eswatini.
+        </p>
+        <div class="hero-btns">
+          <a href="#gallery" class="btn-primary">View Our Work</a>
+          <a href="#contact" class="btn-outline">Get a Quote</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-img-top">
+          <img
+            class="img-cover"
+            style="height: 100%; width: 100%; object-fit: cover; display: block"
+            src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+            alt="Custom wood living room furniture"
+          />
+          <div class="img-fallback" style="display: none; min-height: 250px">
+            Custom Furniture
+          </div>
+        </div>
+        <div class="hero-img-bottom">
+          <div class="hero-img-half">
+            <img
+              class="img-cover"
+              style="height: 100%; min-height: 180px"
+              src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'flex';
+              "
+              alt="Kitchen cabinets"
+            />
+            <div class="img-fallback" style="display: none">Cabinets</div>
+          </div>
+          <div class="hero-img-half">
+            <img
+              class="img-cover"
+              style="height: 100%; min-height: 180px"
+              src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&q=80"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'flex';
+              "
+              alt="Interior design"
+            />
+            <div class="img-fallback" style="display: none">Interiors</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">300+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Local Craftsmanship</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-desc">
+        From custom furniture to full interior transformations, we bring your
+        vision to life using the finest local and imported timber.
+      </p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🪑</div>
+          <div class="service-name">Custom Furniture</div>
+          <p class="service-desc">
+            Handcrafted tables, chairs, beds, and shelving built precisely to
+            your space and style.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🚪</div>
+          <div class="service-name">Kitchen Cabinets</div>
+          <p class="service-desc">
+            Modern and traditional kitchen units designed for maximum storage,
+            durability, and elegance.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏠</div>
+          <div class="service-name">Interior Design</div>
+          <p class="service-desc">
+            Full interior design consultations and fitouts for residential homes
+            and commercial offices.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🪟</div>
+          <div class="service-name">Doors & Windows</div>
+          <p class="service-desc">
+            Custom-made wooden doors and window frames crafted to complement
+            your architecture.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🛏️</div>
+          <div class="service-name">Bedroom Suites</div>
+          <p class="service-desc">
+            Complete bedroom furniture sets — wardrobes, headboards, and bedside
+            tables — all custom-sized.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏢</div>
+          <div class="service-name">Office Fitouts</div>
+          <p class="service-desc">
+            Professional office furniture and fitout solutions for businesses
+            across Eswatini.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+      <div class="section-tag">Our Portfolio</div>
+      <h2 class="section-title">Recent Work</h2>
+      <p class="section-desc">
+        A selection of completed projects — each one built with the same care
+        and precision we bring to every commission.
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img
+            class="img-cover"
+            style="height: 100%; width: 100%"
+            src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=85"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+            alt="Living room suite"
+          />
+          <div class="img-fallback" style="display: none">
+            Living Room Suite
+          </div>
+          <div class="gallery-label">
+            Living Room Suite · Manzini
+            <div class="gallery-caption">
+              Custom sofa frame &amp; coffee table
+            </div>
+          </div>
+          <span class="photo-credit">Photo: Unsplash</span>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            class="img-cover"
+            style="height: 100%; width: 100%"
+            src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=85"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+            alt="Kitchen cabinets"
+          />
+          <div class="img-fallback" style="display: none">Kitchen Cabinets</div>
+          <div class="gallery-label">
+            Kitchen Cabinets · Mbabane
+            <div class="gallery-caption">Full kitchen unit in kiaat wood</div>
+          </div>
+          <span class="photo-credit">Photo: Unsplash</span>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            class="img-cover"
+            style="height: 100%; width: 100%"
+            src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=85"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+            alt="Interior design"
+          />
+          <div class="img-fallback" style="display: none">Interior Design</div>
+          <div class="gallery-label">
+            Interior Design · Matsapha
+            <div class="gallery-caption">
+              Open-plan living &amp; dining design
+            </div>
+          </div>
+          <span class="photo-credit">Photo: Unsplash</span>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            class="img-cover"
+            style="height: 100%; width: 100%"
+            src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&q=85"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+            alt="Bedroom suite"
+          />
+          <div class="img-fallback" style="display: none">Bedroom Suite</div>
+          <div class="gallery-label">
+            Bedroom Suite · Manzini
+            <div class="gallery-caption">
+              Wardrobe, headboard &amp; side tables
+            </div>
+          </div>
+          <span class="photo-credit">Photo: Unsplash</span>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            class="img-cover"
+            style="height: 100%; width: 100%"
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=85"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+            alt="Office fitout"
+          />
+          <div class="img-fallback" style="display: none">Office Fitout</div>
+          <div class="gallery-label">
+            Office Fitout · Mbabane
+            <div class="gallery-caption">
+              Boardroom table &amp; executive desks
+            </div>
+          </div>
+          <span class="photo-credit">Photo: Unsplash</span>
+        </div>
+      </div>
+
+      <p style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--muted)">
+        * Placeholder photos from Unsplash. Replace with Master Group's own
+        project photos before going live.
+      </p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="about-left">
+        <div class="section-tag">Who We Are</div>
+        <h2 class="section-title" style="color: #fff">
+          Built on Craftsmanship &amp; Trust
+        </h2>
+        <p class="section-desc">
+          Master Group has been transforming spaces across Eswatini for over a
+          decade. Based in Fairview, Manzini, we combine traditional woodworking
+          with modern interior design sensibilities.
+        </p>
+        <div class="about-values">
+          <div class="about-value">
+            <div class="value-num">01</div>
+            <div class="value-text">
+              <strong>Quality Materials</strong>
+              <p>
+                We source only the finest local and imported timber for every
+                project.
+              </p>
+            </div>
+          </div>
+          <div class="about-value">
+            <div class="value-num">02</div>
+            <div class="value-text">
+              <strong>Custom to You</strong>
+              <p>
+                Every piece is designed around your space, taste, and budget.
+              </p>
+            </div>
+          </div>
+          <div class="about-value">
+            <div class="value-num">03</div>
+            <div class="value-text">
+              <strong>On-Time Delivery</strong>
+              <p>
+                We respect your time and commit to agreed project timelines.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <img
+          class="about-img"
+          src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=700&q=85"
+          onerror="this.style.display = 'none'"
+          alt="Carpenter at work"
+        />
+        <p class="about-quote">
+          "Every joint, every finish, every detail — we treat your space as if
+          it were our own home."
+        </p>
+        <div class="about-sig">— Master Group, Fairview Manzini</div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Request a Free Quote</h2>
+      <p class="section-desc">
+        Tell us about your project and we'll get back to you within 24 hours
+        with an estimate and availability.
+      </p>
+      <div class="contact-layout">
+        <div class="contact-info">
+          <div class="contact-detail">
+            <div class="contact-icon">📍</div>
+            <div>
+              <strong>Address</strong>
+              <p>Fairview, Manzini, Eswatini</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">📞</div>
+            <div>
+              <strong>Phone / WhatsApp</strong>
+              <p>+268 XXXX XXXX</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <strong>Working Hours</strong>
+              <p>Mon – Fri: 8am – 5pm<br />Saturday: 8am – 1pm</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">📧</div>
+            <div>
+              <strong>Email</strong>
+              <p>info@mastergroup.co.sz</p>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" onsubmit="return false;">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label
+              ><input type="text" placeholder="e.g. Sipho Dlamini" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label
+              ><input type="tel" placeholder="+268 XXXX XXXX" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Service Needed</label>
+            <select>
+              <option value="">Select a service…</option>
+              <option>Custom Furniture</option>
+              <option>Kitchen Cabinets</option>
+              <option>Interior Design</option>
+              <option>Doors & Windows</option>
+              <option>Bedroom Suite</option>
+              <option>Office Fitout</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Project Details</label
+            ><textarea
+              placeholder="Describe your project — dimensions, style, budget, timeline…"
+            ></textarea>
+          </div>
+          <button class="form-submit" type="submit">Send Message →</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-logo">
+        Master<span>Group</span> — Woodwork & Interior Design
+      </div>
+      <p>Fairview, Manzini, Eswatini · © 2026</p>
+      <p style="color: rgba(255, 255, 255, 0.2); font-size: 0.72rem">
+        Mock-up created by Simiso K Mdluli · mastergroup.co.sz
+      </p>
+    </footer>
+
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.getElementById("nav-links");
+      const links = document.querySelectorAll("#nav-links a");
+
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        
+        // Simple animation for the hamburger
+        const spans = menuToggle.querySelectorAll("span");
+        if (navLinks.classList.contains("active")) {
+          spans[0].style.transform = "rotate(45deg) translate(5px, 6px)";
+          spans[1].style.opacity = "0";
+          spans[2].style.transform = "rotate(-45deg) translate(5px, -6px)";
+        } else {
+          spans[0].style.transform = "none";
+          spans[1].style.opacity = "1";
+          spans[2].style.transform = "none";
+        }
+      });
+
+      links.forEach(link => {
+        link.addEventListener("click", (e) => {
+          navLinks.classList.remove("active");
+          const spans = menuToggle.querySelectorAll("span");
+          spans[0].style.transform = "none";
+          spans[1].style.opacity = "1";
+          spans[2].style.transform = "none";
+
+          // Smooth scroll with offset for fixed header
+          const href = link.getAttribute("href");
+          if (href.startsWith("#")) {
+            e.preventDefault();
+            const targetId = href.substring(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+              const headerOffset = 64;
+              const elementPosition = targetElement.getBoundingClientRect().top;
+              const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+              window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+              });
+            }
+          }
+        });
+      });
+
+      // Handle buttons in hero section as well
+      const heroBtns = document.querySelectorAll(".hero-btns a");
+      heroBtns.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const href = btn.getAttribute("href");
+          if (href.startsWith("#")) {
+            e.preventDefault();
+            const targetId = href.substring(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+              const headerOffset = 64;
+              const elementPosition = targetElement.getBoundingClientRect().top;
+              const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+              window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+              });
+            }
+          }
+        });
+      });
+
+      // Simple form submission feedback
+      const contactForm = document.querySelector(".contact-form");
+      if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          alert("Thank you! Your request for a quote has been sent. We will get back to you shortly.");
+          contactForm.reset();
+        });
+      }
+    </script>
+  </body>
+</html>
